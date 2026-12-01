@@ -2,8 +2,9 @@ package years.y26;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-//import java.util.PriorityQueue;
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.PriorityQueue;
 
 public class Day1 {
     public static void run() throws Exception {
@@ -22,7 +23,18 @@ public class Day1 {
             count.put(num, count.getOrDefault(num, 0) + 1);
         });
 
-        
+        PriorityQueue<Map.Entry<Integer, Integer>> q = new PriorityQueue<>((e1, e2) -> e2.getValue().compareTo(e1.getValue()));
+        q.addAll(count.entrySet());
+
+        int sum = 1;
+        for (int i = 0; i < 3; i++){
+            if (!q.isEmpty()) {
+                sum *= q.poll().getValue();
+            }
+        }
+
+        return sum;
+
     }
 
     private static Object solvePart2(String input) {
