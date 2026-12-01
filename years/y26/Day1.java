@@ -2,6 +2,8 @@ package years.y26;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+//import java.util.PriorityQueue;
+import java.util.*;
 
 public class Day1 {
     public static void run() throws Exception {
@@ -13,7 +15,14 @@ public class Day1 {
     }
 
     private static Object solvePart1(String input) {
-        return 0;
+        
+        Map<Integer, Integer> count = new HashMap<>();
+        input.lines().forEach(line -> {
+            int num = Integer.parseInt(line.trim());
+            count.put(num, count.getOrDefault(num, 0) + 1);
+        });
+
+        
     }
 
     private static Object solvePart2(String input) {
