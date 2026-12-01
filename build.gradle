@@ -12,9 +12,7 @@ sourceSets {
     main {
         java {
             srcDirs = ['.']
-        }
-        resources {
-            srcDirs = ['inputs']
+            include 'Main.java', 'years/**/*.java'
         }
     }
 }
