@@ -29,7 +29,7 @@ public class Day1 {
         int sum = 1;
         for (int i = 0; i < 3; i++){
             if (!q.isEmpty()) {
-                sum *= q.poll().getValue();
+                sum *= q.poll().getKey();
             }
         }
 
