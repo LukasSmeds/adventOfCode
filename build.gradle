@@ -1,0 +1,24 @@
+plugins {
+    id 'application'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['.']
+        }
+        resources {
+            srcDirs = ['inputs']
+        }
+    }
+}
+
+application {
+    mainClass = 'Main'
+}
