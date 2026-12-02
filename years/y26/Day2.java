@@ -29,6 +29,15 @@ public class Day2 {
     }
 
     private static Object solvePart2(String input) {
-        return 0;
+        int[] characterAmount = new int[program.length];
+        
+        for (char instr : input.toCharArray()){
+            for (int i = 0; i < program.length; i++){
+                if (instr == program[i]){
+                    characterAmount[i]++;
+                    break;
+                }
+            }
+        }
     }
 }
