@@ -7,25 +7,23 @@ public class Day2 {
     private final static char[] program = {'r','o','y','g','b','v'};
     public static void run() throws Exception {
         String p1 = Files.readString(Path.of("inputs/y26/day2-p1.txt")).trim();
-        String p2 = Files.readString(Path.of("inputs/y26/day2-p2.txt")).trim();
+        //String p2 = Files.readString(Path.of("/inputs/y26/day2-p1.txt")).trim();
 
         System.out.println("Year 2026 day 1, part 1: " + solvePart1(p1));
-        System.out.println("Year 2026 day 1, part 2: " + solvePart2(p2));
+        //System.out.println("Year 2026 day 1, part 2: " + solvePart2(p2));
     }
 
     private static Object solvePart1(String input) {
         int distance = 0;
-        char current = 'r';
+        // char current = 'r';
         int i = 0;
-        int travelled = 0;
+        // int travelled = 0;
 
         for (char instr : input.toCharArray()){
-            if (current == program[i]){
-                distance += travelled;
-                travelled = 0;
+            while (instr != program[i]){
                 i = (i + 1) % 6;   
+                distance++;
             }
-                travelled++;
         }
         return distance;
     }
