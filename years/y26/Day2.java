@@ -4,6 +4,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class Day2 {
+    private final static char[] program = {'r','o','y','g','b','v'};
     public static void run() throws Exception {
         String p1 = Files.readString(Path.of("inputs/y26/day2-p1.txt")).trim();
         String p2 = Files.readString(Path.of("inputs/y26/day2-p2.txt")).trim();
@@ -13,7 +14,20 @@ public class Day2 {
     }
 
     private static Object solvePart1(String input) {
-        return 0;
+        int distance = 0;
+        char current = 'r';
+        int i = 0;
+        int travelled = 0;
+
+        for (char instr : input.toCharArray()){
+            if (current == program[i]){
+                distance += travelled;
+                travelled = 0;
+                i = (i + 1) % 6;   
+            }
+                travelled++;
+        }
+        return distance;
     }
 
     private static Object solvePart2(String input) {
