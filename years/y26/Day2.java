@@ -20,10 +20,10 @@ public class Day2 {
         // int travelled = 0;
 
         for (char instr : input.toCharArray()){
-            while (instr != program[i]){
+            do {
                 i = (i + 1) % 6;   
                 distance++;
-            }
+            } while (instr != program[i]);
         }
         return distance;
     }
