@@ -45,7 +45,7 @@ public class Day2 {
         for (int n = 0; n < input.length(); n++){
             // From instr 6 to 1 - furthest from current posistion
             for (int instr = 6; instr >= 1; instr--){
-                int nextIndex = (index + 1) % 6;
+                int nextIndex = (index + instr) % 6;
                 if (characterAmount[nextIndex] > 0){
                     characterAmount[nextIndex]--;
                     distance += instr;
