@@ -7,10 +7,10 @@ public class Day2 {
     private final static char[] program = {'r','o','y','g','b','v'};
     public static void run() throws Exception {
         String p1 = Files.readString(Path.of("inputs/y26/day2-p1.txt")).trim();
-        //String p2 = Files.readString(Path.of("/inputs/y26/day2-p1.txt")).trim();
+        String p2 = Files.readString(Path.of("inputs/y26/day2-p1.txt")).trim();
 
         System.out.println("Year 2026 day 1, part 1: " + solvePart1(p1));
-        //System.out.println("Year 2026 day 1, part 2: " + solvePart2(p2));
+        System.out.println("Year 2026 day 1, part 2: " + solvePart2(p2));
     }
 
     private static Object solvePart1(String input) {
@@ -48,9 +48,12 @@ public class Day2 {
                 int nextIndex = (index + 1) % 6;
                 if (characterAmount[nextIndex] > 0){
                     characterAmount[nextIndex]--;
-                    
+                    distance += instr;
+                    index = nextIndex;
+                    break;
                 }
             }
         }
+        return distance;
     }
 }
