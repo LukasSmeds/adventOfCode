@@ -32,10 +32,23 @@ public class Day2 {
         int[] characterAmount = new int[program.length];
         
         for (char instr : input.toCharArray()){
-            for (int i = 0; i < program.length; i++){
+            for (int i = 0; i < 6; i++){
                 if (instr == program[i]){
                     characterAmount[i]++;
                     break;
+                }
+            }
+        }
+
+        int distance = 0;
+        int index = 0;
+        for (int n = 0; n < input.length(); n++){
+            // From instr 6 to 1 - furthest from current posistion
+            for (int instr = 6; instr >= 1; instr--){
+                int nextIndex = (index + 1) % 6;
+                if (characterAmount[nextIndex] > 0){
+                    characterAmount[nextIndex]--;
+                    
                 }
             }
         }
