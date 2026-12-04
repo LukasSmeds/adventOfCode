@@ -55,6 +55,20 @@ public class Day3 {
     }
 
     private static Object solvePart2(String input) {
-        return 0;
+        String[] lines = input.split("\\R");
+        int rows = lines[0].length();
+        int columns = lines[1].length();
+        
+        char[][] grid = new char[rows][columns];
+        List<int[]> hashCoordinates = new ArrayList<>();
+
+        for (int n = 0; n < rows; n++){
+            grid[n] = lines[n].toCharArray();
+            for (int c = 0; c < columns; c++){
+                if (grid[n][c] == '#'){
+                    hashCoordinates.add(new int[]{n,c});
+                }
+            }
+        }
     }
 }
