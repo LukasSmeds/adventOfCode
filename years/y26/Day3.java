@@ -70,5 +70,19 @@ public class Day3 {
                 }
             }
         }
+
+        int amountOfSquares=0;
+
+        for (int[] topLeft : hashCoordinates){
+            // Calc. distanceDown & distanceRight to topRight
+            int topLeftRow = topLeft[0];
+            int topLeftCol = topLeft[1];
+            
+            for (int[] topRight : hashCoordinates){
+                
+            }
+        }
+
+        return amountOfSquares
     }
 }
