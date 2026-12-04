@@ -40,7 +40,13 @@ public class Day3 {
         for (int[] topLeft : hashCoordinates){
             for (int[] topRight : hashCoordinates){
                 if (topLeft[0] == topRight[0] && topRight[1] > topLeft[1]){
-                    
+                    int rowDistance = topRight[1] - topLeft[1];
+
+                    if (topLeft[0] + rowDistance < rows 
+                        && grid[topLeft[0] + rowDistance][topLeft[1]] == '#' 
+                        && grid[topRight[0] + rowDistance][topRight[1]] == '#'){
+                            amountOfTrees++;
+                        }
                 }
             }
         }
