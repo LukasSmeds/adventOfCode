@@ -2,8 +2,11 @@ package years.y26;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Map;
 
 public class Day3 {
+    String[][] grid = null;
+    
     public static void run() throws Exception {
         String txt = Files.readString(Path.of("inputs/y26/day3.txt")).trim();
 
@@ -12,8 +15,19 @@ public class Day3 {
     }
 
     // https://stackoverflow.com/questions/49562415/read-a-matrix-from-a-txt-and-store-it-in-a-2d-array-in-java
+    // https://stackoverflow.com/questions/454908/split-java-string-by-new-line
 
     private static Object solvePart1(String input) {
+        String[] rowsAndColumns = input.split("\n");
+        int rows = rowsAndColumns[0].length();
+        int columns = rowsAndColumns[1].length();
+
+        Map<Integer,Integer> gridIndex = new TreeMap<>();
+
+        for (int n = 0; n < rows; n++){
+            
+        }
+
         return 0;
     }
 
