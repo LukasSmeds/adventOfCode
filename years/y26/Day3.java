@@ -28,9 +28,24 @@ public class Day3 {
 
         for (int n = 0; n < rows; n++){
             grid[n] = lines[n].toCharArray();
+            for (int c = 0; c < columns; c++){
+                if (grid[n][c] == '#'){
+                    hashCoordinates.add(new int[]{n,c});
+                }
+            }
         }
 
-        return 0;
+        int amountOfTrees = 0;
+
+        for (int[] topLeft : hashCoordinates){
+            for (int[] topRight : hashCoordinates){
+                if (topLeft[0] == topRight[0] && topRight[1] > topLeft[1]){
+                    
+                }
+            }
+        }
+
+        return amountOfTrees;
     }
 
     private static Object solvePart2(String input) {
