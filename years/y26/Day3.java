@@ -2,10 +2,11 @@ package years.y26;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Day3 {
-    String[][] grid = null;
+    // String[][] grid = null;
     
     public static void run() throws Exception {
         String txt = Files.readString(Path.of("inputs/y26/day3.txt")).trim();
@@ -18,14 +19,15 @@ public class Day3 {
     // https://stackoverflow.com/questions/454908/split-java-string-by-new-line
 
     private static Object solvePart1(String input) {
-        String[] rowsAndColumns = input.split("\n");
-        int rows = rowsAndColumns[0].length();
-        int columns = rowsAndColumns[1].length();
-
-        Map<Integer,Integer> gridIndex = new TreeMap<>();
+        String[] lines = input.split("\\R");
+        int rows = lines[0].length();
+        int columns = lines[1].length();
+        
+        char[][] grid = new char[rows][columns];
+        List<int[]> hashCoordinates = new ArrayList<>();
 
         for (int n = 0; n < rows; n++){
-            
+            grid[n] = lines[n].toCharArray();
         }
 
         return 0;
