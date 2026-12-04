@@ -91,6 +91,10 @@ public class Day3 {
 
                     int bottomLeftRow = topLeftRow + distanceRight;
                     int bottomLeftCol = topLeftCol - distanceDown;
+
+                    if (grid[bottomRightRow][bottomRightCol] == '#' && grid[bottomLeftRow][bottomLeftCol] == '#'){
+                        amountOfSquares++;
+                    }
                 }
             }
         }
