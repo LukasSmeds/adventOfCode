@@ -85,7 +85,7 @@ public class Day3 {
                 int distanceDown = topLeftRow - topRightRow;
                 int distanceRight = topLeftCol - topRightCol;
 
-                if (distanceDown >=1 && distanceRight >= 1){
+                if (distanceDown >=0 && distanceRight > 0){
                     int bottomRightRow = topRightRow + distanceRight;
                     int bottomRightCol = topRightCol - distanceDown;
 
