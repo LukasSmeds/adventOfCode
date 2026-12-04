@@ -79,10 +79,22 @@ public class Day3 {
             int topLeftCol = topLeft[1];
             
             for (int[] topRight : hashCoordinates){
-                
+                int topRightRow = topRight[0];
+                int topRightCol = topRight[1];
+
+                int distanceDown = topLeftRow - topRightRow;
+                int distanceRight = topLeftCol - topRightCol;
+
+                if (distanceDown >=1 && distanceRight >= 1){
+                    int bottomRightRow = topRightRow + distanceRight;
+                    int bottomRightCol = topRightCol - distanceDown;
+
+                    int bottomLeftRow = topLeftRow + distanceRight;
+                    int bottomLeftCol = topLeftCol - distanceDown;
+                }
             }
         }
 
-        return amountOfSquares
+        return amountOfSquares;
     }
 }
