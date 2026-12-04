@@ -14,12 +14,16 @@ public class Day4 {
         System.out.println("Year 2026 day 1, part 2: " + solvePart2(txt));
     }
 
-    // https://www.geeksforgeeks.org/dsa/repeated-substring/
-    // https://www.geeksforgeeks.org/dsa/minimum-number-of-times-a-has-to-be-repeated-such-that-b-is-a-substring-of-it/
-    // https://www.geeksforgeeks.org/dsa/longest-palindromic-subsequence-dp-12/
-
     private static boolean hasQuestion(String toCheck){
         return toCheck.contains("?");
+    }
+
+    private static String smallestRepeatingSubstring(String toCheck){
+        int length = toCheck.length();
+
+        for (int pattern = 1; pattern <= length; pattern++){
+            
+        }
     }
 
     private static Object solvePart1(String input) {
