@@ -92,8 +92,14 @@ public class Day3 {
                     int bottomLeftRow = topLeftRow + distanceRight;
                     int bottomLeftCol = topLeftCol - distanceDown;
 
-                    boolean bottomRightInGrid = (bottomRightRow <= rows && bottomRightCol <= columns);
-                    boolean bottomLeftInGrid = (bottomLeftCol <= columns && bottomLeftRow <= rows);
+                    boolean bottomRightInGrid = (bottomRightRow < rows 
+                        && bottomRightCol < columns 
+                        && bottomRightRow >= 0 
+                        && bottomRightCol >= 0);
+                    boolean bottomLeftInGrid = (bottomLeftCol < columns 
+                        && bottomLeftRow < rows 
+                        && bottomLeftRow >= 0
+                        && bottomLeftCol >= 0);
                     
                     if (bottomRightInGrid && bottomLeftInGrid){
                         if (grid[bottomRightRow][bottomRightCol] == '#' && grid[bottomLeftRow][bottomLeftCol] == '#'){
