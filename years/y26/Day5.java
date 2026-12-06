@@ -21,15 +21,22 @@ public class Day5 {
 
     private static int pressButton(int currentVal, String button){
         if (button.contains("*")){
-
+            return currentVal* Integer.parseInt(button);
         } else if (button.contains("/")){
-
+            return (int) currentVal / Integer.parseInt(button);
         } else if (button == "oct"){
-
+            String val = Integer.toOctalString(currentVal);
+            return Integer.parseInt(val);
         } else if (button == "bksp"){
-
+            return (int) currentVal / 10;
         } else if (button.contains("->")){
-
+            String[] parts = button.split("->");
+            char x = parts[0].toCharArray()[0];
+            char y = parts[1].toCharArray()[0];
+            String val = Integer.toString(currentVal);
+            for (char c : val.toCharArray()){
+                c = (c == x) ? y : c;
+            }
         } else {
             if (currentVal == 0){
                 return Integer.parseInt(button);
@@ -39,6 +46,7 @@ public class Day5 {
                 return Integer.parseInt(val);
             }
         }
+        return currentVal;
     }
 
 
@@ -50,6 +58,7 @@ public class Day5 {
             System.out.println(entry);
         }
 
+        System.out.println("CHECK: " + (int) 9/10);
 
         return 0;
     }
