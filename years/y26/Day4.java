@@ -37,6 +37,9 @@ public class Day4 {
             if (currentColor == '?'){
                 continue;
             }
+
+            int templateIndex = charIdx % templateLength;
+            char templateColor = templates[templateIndex];
         }
     }
 
