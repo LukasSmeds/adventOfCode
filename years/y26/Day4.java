@@ -15,13 +15,12 @@ public class Day4 {
     }
 
     private static int findShortestTemplate(String input){
-        int barcodeLength = input.length();
-
-        for (int i = 1; i <= barcodeLength; i++){
+        for (int i = 1; i <= input.length(); i++){
             if (repeatingFits(input, i)){
                 return i;
             }
         }
+        return input.length();
     }
 
     private static boolean repeatingFits(String barcode, int templateLength){
