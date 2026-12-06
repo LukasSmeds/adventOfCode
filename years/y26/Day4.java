@@ -54,6 +54,12 @@ public class Day4 {
     }
 
     private static Object solvePart2(String input) {
-        return 0;
+        StringBuilder sb = new StringBuilder();
+        
+        for (String line : input.split("\\R")){
+            sb.append(line);
+        }
+
+        return findShortestTemplate(sb.toString());
     }
 }
