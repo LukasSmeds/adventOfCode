@@ -5,14 +5,23 @@ import java.nio.file.Path;
 
 public class Day5 {
     public static void run() throws Exception {
-        String p1 = Files.readString(Path.of("inputs/y26/day5-p1.txt")).trim();
-        String p2 = Files.readString(Path.of("inputs/y26/day5-p2.txt")).trim();
+        String txt = Files.readString(Path.of("inputs/y26/day5.txt")).trim();
+        String sample = Files.readString(Path.of("inputs/y26/day5-sample.txt")).trim();
 
-        System.out.println("Year 2026 day 1, part 1: " + solvePart1(p1));
-        System.out.println("Year 2026 day 1, part 2: " + solvePart2(p2));
+        System.out.println("Year 2026 day 5, part 1 (Sample): " + solvePart1(sample));
+        System.out.println("Year 2026 day 5, part 1: " + solvePart1(txt));
+        System.out.println("Year 2026 day 5, part 2 (Sample): " + solvePart2(sample));
+        System.out.println("Year 2026 day 5, part 2: " + solvePart2(txt));
     }
 
+    // https://stackoverflow.com/questions/25130788/java-string-calculator
+    // https://stackoverflow.com/questions/67098369/creating-a-simple-calculator-using-strings-in-java
+
+
+
     private static Object solvePart1(String input) {
+        String[] buttons = input.split("] [");
+        System.out.println(buttons.toString());
         return 0;
     }
 
