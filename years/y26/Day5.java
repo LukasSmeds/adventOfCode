@@ -82,11 +82,11 @@ public class Day5 {
 
         distinctNmbrs.add(0);
 
-        for (int press = 1; press <= buttons.length; press++){
+        for (int press = 0; press < buttons.length -1; press++){
             for (int value : new HashSet<>(distinctNmbrs)){
                 for (String button : buttons){
-                    int potentialValue = pressButton(value, button);
-                    if (!(potentialValue > 9999)){
+                    int potentialValue = pressButton2(value, button);
+                    if (potentialValue <= 9999){
                         distinctNmbrs.add(potentialValue);
                     }
                 }
@@ -98,5 +98,34 @@ public class Day5 {
             sum += entry;
         }
         return sum;
+    }
+
+    private static int pressButton2(int currentVal, String button){
+        if (button.contains("*")){
+            button = button.replace("*", "");
+            int returnVal = currentVal * Integer.parseInt(button);
+            return (returnVal > 9999) ? currentVal : returnVal;
+        } else if (button.contains("/")){
+            button = button.replace("/", "");
+            return (int) currentVal / Integer.parseInt(button);
+        } else if (button.equals("oct")){
+            String val = Integer.toOctalString(currentVal);
+            return Integer.parseInt(val);
+        } else if (button.equals("bksp")){
+            return (int) currentVal / 10;
+        } else if (button.contains("->")){
+            String[] parts = button.split("->");
+            String val = Integer.toString(currentVal).replace(parts[0], parts[1]);
+            return Integer.parseInt(val);
+        } else {
+            if (currentVal == 0){
+                return Integer.parseInt(button);
+            } else {
+                String val = Integer.toString(currentVal);
+                val = val + button;
+                return Integer.parseInt(val);
+            }
+        }
+        //return currentVal;
     }
 }
