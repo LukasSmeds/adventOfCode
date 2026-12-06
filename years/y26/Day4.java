@@ -18,7 +18,27 @@ public class Day4 {
         return toCheck.contains("?");
     }
 
-    
+    private static int findShortestTemplate(String input){
+        int barcodeLength = input.length();
+
+        for (int i = 1; i <= barcodeLength; i++){
+            if (repeatingFits(input, i)){
+                return i;
+            }
+        }
+    }
+
+    private static boolean repeatingFits(String barcode, int templateLength){
+        char[] templates = new char[templateLength];
+
+        for (int charIdx = 0; charIdx < barcode.length(); charIdx++){
+            char currentColor = barcode.charAt(charIdx);
+
+            if (currentColor == '?'){
+                continue;
+            }
+        }
+    }
 
     private static Object solvePart1(String input) {
         int instrCount = 0;
