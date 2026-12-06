@@ -21,8 +21,10 @@ public class Day5 {
 
     private static int pressButton(int currentVal, String button){
         if (button.contains("*")){
-            return currentVal* Integer.parseInt(button);
+            button = button.replace("*", "");
+            return currentVal * Integer.parseInt(button);
         } else if (button.contains("/")){
+            button = button.replace("/", "");
             return (int) currentVal / Integer.parseInt(button);
         } else if (button == "oct"){
             String val = Integer.toOctalString(currentVal);
@@ -54,13 +56,27 @@ public class Day5 {
         HashSet<Integer> distinctNmbrs = new HashSet<>();
         input = input.substring(1, input.length() - 1);
         String[] buttons = input.split("\\] \\[");
-        for (String entry : buttons){
+        /* for (String entry : buttons){
             System.out.println(entry);
         }
 
-        System.out.println("CHECK: " + (int) 9/10);
+        System.out.println("CHECK: " + (int) 9/10); */
 
-        return 0;
+        distinctNmbrs.add(0);
+
+        for (int press = 0; press <= 3; press++){
+            for (int value : new HashSet<>(distinctNmbrs)){
+                for (String button : buttons){
+                    distinctNmbrs.add(pressButton(value, button));
+                }
+            }
+        }
+
+        int sum = 0;
+        for (int entry : distinctNmbrs){
+            sum += entry;
+        }
+        return sum;
     }
 
     private static Object solvePart2(String input) {
