@@ -2,7 +2,6 @@ package years.y26;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -25,8 +24,15 @@ public class Day6 {
 
         for (String line : input.split("\\R")){
             String[] parts = line.split("-");
-            Set<String> connections = new HashSet<>(Arrays.asList(parts[1].split(",")));
-            adjacent.put(parts[0], connections);
+            String node = parts[0].trim();
+            // Set<String> neighbors = new HashSet<>(Arrays.asList(parts[1].split(",")));
+            
+            adjacent.computeIfAbsent(node, n -> new HashSet<>());
+
+            for (String neighbor : parts[1].split(",")){
+                adjacent.get(node).add(neighbor.trim());
+                adjacent.computeIfAbsent(neighbor.trim(), n -> new HashSet<>()).add(node);
+            }
         }
 
         int sizeOfGrid = (int) Math.sqrt(adjacent.size());
