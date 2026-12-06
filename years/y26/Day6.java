@@ -2,7 +2,9 @@ package years.y26;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
@@ -22,9 +24,12 @@ public class Day6 {
 
         for (String line : input.split("\\R")){
             String[] parts = line.split("-");
-            for (String s : parts){
-                System.out.println(s);
-            }
+            Set<String> connections = new HashSet<>(Arrays.asList(parts[1].split(",")));
+            adjacent.put(parts[0], connections);
+        }
+
+        for (Map.Entry<String, Set<String>> en : adjacent.entrySet()) {
+            System.out.println(en);
         }
         return 0;
     }
