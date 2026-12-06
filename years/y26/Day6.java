@@ -3,10 +3,11 @@ package years.y26;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 
 public class Day6 {
     public static void run() throws Exception {
@@ -20,7 +21,7 @@ public class Day6 {
     }
 
     private static Object solvePart1(String input) {
-        Map<String, Set<String>> adjacent = new HashMap<>();
+        Map<String, Set<String>> adjacent = new TreeMap<>();
 
         for (String line : input.split("\\R")){
             String[] parts = line.split("-");
@@ -28,8 +29,16 @@ public class Day6 {
             adjacent.put(parts[0], connections);
         }
 
-        for (Map.Entry<String, Set<String>> en : adjacent.entrySet()) {
-            System.out.println(en);
+        int sizeOfGrid = (int) Math.sqrt(adjacent.size());
+        int rows = sizeOfGrid; 
+        int cols = sizeOfGrid;
+
+        List<String>[][] grid = new List[rows+1][cols+1];
+        int i = 0;
+
+        for (Map.Entry<String, Set<String>> entry : adjacent.entrySet()) {
+            String key = entry.getKey();
+            Set<String> connections = entry.getValue();
         }
         return 0;
     }
