@@ -39,6 +39,7 @@ public class Day5 {
             for (char c : val.toCharArray()){
                 c = (c == x) ? y : c;
             }
+            return Integer.parseInt(val);
         } else {
             if (currentVal == 0){
                 return Integer.parseInt(button);
@@ -48,7 +49,7 @@ public class Day5 {
                 return Integer.parseInt(val);
             }
         }
-        return currentVal;
+        //return currentVal;
     }
 
 
