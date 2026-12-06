@@ -20,8 +20,10 @@ public class Day5 {
 
 
     private static Object solvePart1(String input) {
-        String[] buttons = input.split("] [");
-        System.out.println(buttons.toString());
+        String[] buttons = input.split("\\] \\[");
+        for (String entry : buttons){
+            System.out.println(entry);
+        }
         return 0;
     }
 
