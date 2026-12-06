@@ -64,7 +64,7 @@ public class Day5 {
 
         distinctNmbrs.add(0);
 
-        for (int press = 0; press <= 3; press++){
+        for (int press = 1; press <= 3; press++){
             for (int value : new HashSet<>(distinctNmbrs)){
                 for (String button : buttons){
                     distinctNmbrs.add(pressButton(value, button));
