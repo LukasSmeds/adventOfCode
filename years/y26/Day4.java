@@ -18,13 +18,7 @@ public class Day4 {
         return toCheck.contains("?");
     }
 
-    private static String smallestRepeatingSubstring(String toCheck){
-        int length = toCheck.length();
-
-        for (int pattern = 1; pattern <= length; pattern++){
-            
-        }
-    }
+    
 
     private static Object solvePart1(String input) {
         int instrCount = 0;
