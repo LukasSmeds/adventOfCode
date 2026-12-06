@@ -85,8 +85,9 @@ public class Day5 {
         for (int press = 1; press <= buttons.length; press++){
             for (int value : new HashSet<>(distinctNmbrs)){
                 for (String button : buttons){
-                    if (!(value > 9999)){
-                        distinctNmbrs.add(pressButton(value, button));
+                    int potentialValue = pressButton(value, button);
+                    if (!(potentialValue > 9999)){
+                        distinctNmbrs.add(potentialValue);
                     }
                 }
             }
