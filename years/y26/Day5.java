@@ -22,6 +22,8 @@ public class Day5 {
     private static Object solvePart1(String input) {
         String[] buttons = input.split("\\] \\[");
         for (String entry : buttons){
+            entry = entry.replace("\\[", "");
+            entry = entry.replace("\\]", "");
             System.out.println(entry);
         }
         return 0;
