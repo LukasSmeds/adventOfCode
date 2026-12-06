@@ -14,10 +14,6 @@ public class Day4 {
         System.out.println("Year 2026 day 1, part 2: " + solvePart2(txt));
     }
 
-    private static boolean hasQuestion(String toCheck){
-        return toCheck.contains("?");
-    }
-
     private static int findShortestTemplate(String input){
         int barcodeLength = input.length();
 
@@ -52,11 +48,10 @@ public class Day4 {
 
     private static Object solvePart1(String input) {
         int instrCount = 0;
-        input.lines().forEach(line -> {
-            if (hasQuestion(line)){
-
-            }
-        });
+        for (String line : input.split("\n")){
+            instrCount += findShortestTemplate(line);
+        }
+        return instrCount;
     }
 
     private static Object solvePart2(String input) {
