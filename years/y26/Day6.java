@@ -19,7 +19,8 @@ public class Day6 {
         System.out.println("Year 2026 day 6, part 2: " + solvePart2(txt));
     }
 
-    private static Object solvePart1(String input) {
+
+    private static String[][] buildGrid(String input){
         Map<String, Set<String>> adjacent = new TreeMap<>();
 
         for (String line : input.split("\\R")){
@@ -35,6 +36,15 @@ public class Day6 {
             }
         }
 
+
+        String anyCorner = findCorner(adjacent);
+
+        
+    }
+
+    private static Object solvePart1(String input) {
+        
+
         int sizeOfGrid = (int) Math.sqrt(adjacent.size());
         int rows = sizeOfGrid; 
         int cols = sizeOfGrid;
@@ -42,11 +52,20 @@ public class Day6 {
         List<String>[][] grid = new List[rows+1][cols+1];
         int i = 0;
 
-        for (Map.Entry<String, Set<String>> entry : adjacent.entrySet()) {
+        /* for (Map.Entry<String, Set<String>> entry : adjacent.entrySet()) {
             String key = entry.getKey();
             Set<String> connections = entry.getValue();
-        }
+        } */
         return 0;
+    }
+
+    private static String findCorner(Map<String, Set<String>> adjacencyMap){
+        for (Map.Entry<String, Set<String>> entry : adjacencyMap.entrySet()) {
+            if (entry.getValue().size() == 2){
+                return entry.getKey();
+            }
+        }
+        return "No corners!";
     }
 
     private static Object solvePart2(String input) {
