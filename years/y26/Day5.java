@@ -33,12 +33,7 @@ public class Day5 {
             return (int) currentVal / 10;
         } else if (button.contains("->")){
             String[] parts = button.split("->");
-            char x = parts[0].toCharArray()[0];
-            char y = parts[1].toCharArray()[0];
-            String val = Integer.toString(currentVal);
-            for (char c : val.toCharArray()){
-                c = (c == x) ? y : c;
-            }
+            String val = Integer.toString(currentVal).replace(parts[0], parts[1]);
             return Integer.parseInt(val);
         } else {
             if (currentVal == 0){
