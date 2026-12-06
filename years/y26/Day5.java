@@ -26,10 +26,10 @@ public class Day5 {
         } else if (button.contains("/")){
             button = button.replace("/", "");
             return (int) currentVal / Integer.parseInt(button);
-        } else if (button == "oct"){
+        } else if (button.equals("oct")){
             String val = Integer.toOctalString(currentVal);
             return Integer.parseInt(val);
-        } else if (button == "bksp"){
+        } else if (button.equals("bksp")){
             return (int) currentVal / 10;
         } else if (button.contains("->")){
             String[] parts = button.split("->");
@@ -54,7 +54,7 @@ public class Day5 {
 
     private static Object solvePart1(String input) {
         HashSet<Integer> distinctNmbrs = new HashSet<>();
-        input = input.substring(1, input.length() - 1);
+        input = input.substring(1, input.length() - 1).trim();
         String[] buttons = input.split("\\] \\[");
         /* for (String entry : buttons){
             System.out.println(entry);
