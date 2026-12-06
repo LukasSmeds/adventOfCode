@@ -40,7 +40,14 @@ public class Day4 {
 
             int templateIndex = charIdx % templateLength;
             char templateColor = templates[templateIndex];
+
+            if (templateColor == 0){
+                templates[templateIndex] = currentColor; // First time -> lock
+            } else if (templateColor != currentColor) {
+                return false;
+            }
         }
+        return true;
     }
 
     private static Object solvePart1(String input) {
