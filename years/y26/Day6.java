@@ -120,10 +120,11 @@ public class Day6 {
             targetX3 = 56, targetY3 = 35;
 
         String targetID = "2026";
+
         return 0;
     }
 
-    private static int[] findID(String id, String[][] grid){
+    private static int[] findID(String id, String[][] grid) {
         for (int row = 0; row < grid.length; row++) {
             for (int col = 0; col < grid[0].length; col++) {
                 if (grid[row][col].equals(id)){
@@ -131,5 +132,33 @@ public class Day6 {
                 }
             }
         }
+        throw new IllegalStateException("ID not found: " + id);
+    }
+
+    private static String[][] flipGrid(String[][] grid){
+        int rows = grid.length;
+        int cols = grid[0].length;
+        String[][] flippedGrid = new String[rows][cols];
+
+        for (int row = 0; row < rows; row++){
+            for (int col = 0; col < cols; col++){
+                flippedGrid[row][cols-1-col] = grid[row][col];
+            }
+        }
+        return flippedGrid;
+    }
+
+    private static String[][] rotateGrid(String[][] grid){
+        int prevRows = grid.length;
+        int prevCols = grid[0].length;
+        String[][] rotatedGrid = new String[prevCols][prevRows];    // If a rectangle, # rows becomes amount of cols and vice versa. If same, nothing happens.
+
+        for (int row = 0; row < prevCols; row++){
+            for (int col = 0; col < prevRows; col++){
+                rotatedGrid[col][prevRows-1-row] = grid[row][col];
+            }
+        }
+
+        return rotatedGrid;
     }
 }
