@@ -122,4 +122,14 @@ public class Day6 {
         String targetID = "2026";
         return 0;
     }
+
+    private static int[] findID(String id, String[][] grid){
+        for (int row = 0; row < grid.length; row++) {
+            for (int col = 0; col < grid[0].length; col++) {
+                if (grid[row][col].equals(id)){
+                    return new int[]{row, col};
+                }
+            }
+        }
+    }
 }
