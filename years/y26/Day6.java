@@ -2,6 +2,7 @@ package years.y26;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -14,20 +15,20 @@ public class Day6 {
         String sample = Files.readString(Path.of("inputs/y26/day6-sample.txt")).trim();
 
         System.out.println("Year 2026 day 6, part 1 (Sample): " + solvePart1(sample));
-        //System.out.println("Year 2026 day 6, part 1: " + solvePart1(txt));
+        System.out.println("Year 2026 day 6, part 1: " + solvePart1(txt));
         System.out.println("Year 2026 day 6, part 2 (Sample): " + solvePart2(sample));
         System.out.println("Year 2026 day 6, part 2: " + solvePart2(txt));
     }
 
 
     private static String[][] buildGrid(String input){
+        /* Build adjacency map */
         Map<String, Set<String>> adjacent = new TreeMap<>();
 
         for (String line : input.split("\\R")){
             String[] parts = line.split("-");
             String node = parts[0].trim();
-            // Set<String> neighbors = new HashSet<>(Arrays.asList(parts[1].split(",")));
-            
+
             adjacent.computeIfAbsent(node, n -> new HashSet<>());
 
             for (String neighbor : parts[1].split(",")){
@@ -36,27 +37,62 @@ public class Day6 {
             }
         }
 
-
+        /* Find any corner */
         String anyCorner = findCorner(adjacent);
 
-        
+        List<String> topRow = new ArrayList<>();
+        Set<String> placed = new HashSet<>();
+
+        topRow.add(anyCorner);
+        placed.add(anyCorner);
+
+
+        /* Walk along until find next corner */
+        while (true) { 
+            String current = topRow.get(topRow.size()-1);
+            for (String n : adjacent.get(current)){
+                // Continue whilst having 3 neighbours (not corner)
+                if (!placed.contains(n) && adjacent.get(n).size() <= 3){
+                    topRow.add(n);
+                    placed.add(n);
+                    break;
+                }
+            }        
+
+            String last = topRow.get(topRow.size()-1);
+            if (adjacent.get(last).size() == 2){
+                break;
+            }
+        }
+
+        /* Create grid, copy topRow into row 0 */
+        int columns = topRow.size();
+        int rows = adjacent.size() / columns;   // This allows for rectangular as well!
+        String[][] grid = new String[rows][columns];
+        for (int col = 0; col < columns; col++){
+            grid[0][col] = topRow.get(col);
+        }
+
+        /* Fill remaining row using only unused neighbor of cell above */
+        for (int r = 1; r < rows; r++){
+            for (int c = 0; c < columns; c++){
+                String cellAbove = grid[r-1][c];
+
+                for (String potential : adjacent.get(cellAbove)){
+                    if (!placed.contains(potential)){
+                        grid[r][c] = potential;
+                        placed.add(potential);
+                        break;
+                    }
+                }
+            }
+        }
+        return grid;
     }
 
     private static Object solvePart1(String input) {
-        
-
-        int sizeOfGrid = (int) Math.sqrt(adjacent.size());
-        int rows = sizeOfGrid; 
-        int cols = sizeOfGrid;
-
-        List<String>[][] grid = new List[rows+1][cols+1];
-        int i = 0;
-
-        /* for (Map.Entry<String, Set<String>> entry : adjacent.entrySet()) {
-            String key = entry.getKey();
-            Set<String> connections = entry.getValue();
-        } */
-        return 0;
+        String[][] grid = buildGrid(input);
+        return grid[grid.length / 2][grid[0].length / 2];
     }
 
     private static String findCorner(Map<String, Set<String>> adjacencyMap){
