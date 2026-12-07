@@ -15,10 +15,6 @@ public class Day5 {
         System.out.println("Year 2026 day 5, part 2: " + solvePart2(txt));
     }
 
-    // https://stackoverflow.com/questions/25130788/java-string-calculator
-    // https://stackoverflow.com/questions/67098369/creating-a-simple-calculator-using-strings-in-java
-
-
     private static int pressButton(int currentVal, String button){
         if (button.contains("*")){
             button = button.replace("*", "");

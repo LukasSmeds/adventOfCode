@@ -5,11 +5,13 @@ import java.nio.file.Path;
 
 public class Day7 {
     public static void run() throws Exception {
-        String p1 = Files.readString(Path.of("inputs/y26/day7-p1.txt")).trim();
-        String p2 = Files.readString(Path.of("inputs/y26/day7-p2.txt")).trim();
+        String txt = Files.readString(Path.of("inputs/y26/day7.txt")).trim();
+        String sample = Files.readString(Path.of("inputs/y26/day7-sample.txt")).trim();
 
-        System.out.println("Year 2026 day 1, part 1: " + solvePart1(p1));
-        System.out.println("Year 2026 day 1, part 2: " + solvePart2(p2));
+        System.out.println("Year 2026 day 7, part 1 (Sample): " + solvePart1(sample));
+        System.out.println("Year 2026 day 7, part 1: " + solvePart1(txt));
+        System.out.println("Year 2026 day 7, part 2 (Sample): " + solvePart2(sample));
+        System.out.println("Year 2026 day 7, part 2: " + solvePart2(txt));
     }
 
     private static Object solvePart1(String input) {

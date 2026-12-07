@@ -15,9 +15,6 @@ public class Day3 {
         System.out.println("Year 2026 day 1, part 2: " + solvePart2(txt));
     }
 
-    // https://stackoverflow.com/questions/49562415/read-a-matrix-from-a-txt-and-store-it-in-a-2d-array-in-java
-    // https://stackoverflow.com/questions/454908/split-java-string-by-new-line
-
     private static Object solvePart1(String input) {
         String[] lines = input.split("\\R");
         int rows = lines[0].length();

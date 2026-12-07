@@ -112,14 +112,39 @@ public class Day6 {
         
         A total of 8 rotations would be made (4*90deg one way and likewise after flipping)*/
 
-        String[][] originalGanstaGrid = buildGrid(input);
-
+        
         String ID_1 = "1", ID_2 = "2", ID_3 = "3";
         int targetX1 = 47, targetY1 = 30,
-            targetX2 = 29, targetY2 = 59,
-            targetX3 = 56, targetY3 = 35;
-
+        targetX2 = 29, targetY2 = 59,
+        targetX3 = 56, targetY3 = 35;
+        
         String targetID = "2026";
+        
+        String[][] originalGanstaGrid = buildGrid(input);
+        String[][] currentGrid = originalGanstaGrid;
+
+        for (int flipped = 0; flipped < 2; flipped++){
+            for (int rotate = 0; rotate < 4; rotate++){
+                int[] pos1 = findID(ID_1, currentGrid);
+                int[] pos2 = findID(ID_2, currentGrid);
+                int[] pos3 = findID(ID_3, currentGrid);
+
+                int offX = targetX1 - pos1[0];
+                int offY = targetY1 - pos1[1];
+
+                boolean ID2_MATCHES = (pos2[0] + offX == targetX2 && pos2[1] + offY == targetY2);
+                boolean ID3_MATCHES = (pos3[0] + offX == targetX3 && pos3[1] + offY == targetY3);
+
+                if (ID2_MATCHES && ID3_MATCHES){
+                    int[] coords2026 = findID(targetID, currentGrid);
+                    int targetX = coords2026[0] + offX;
+                    int targetY = coords2026[1] + offY;
+                    return targetX + "," + targetY;
+                }
+                currentGrid = rotateGrid(currentGrid);
+            }
+            currentGrid = flipGrid(originalGanstaGrid);
+        }
 
         return 0;
     }
