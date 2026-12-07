@@ -105,6 +105,21 @@ public class Day6 {
     }
 
     private static Object solvePart2(String input) {
+        /* Need helper functions for:
+        1. Finding ID and returning row
+        2. Flipping grid
+        3. Rotating grid.
+        
+        A total of 8 rotations would be made (4*90deg one way and likewise after flipping)*/
+
+        String[][] originalGanstaGrid = buildGrid(input);
+
+        String ID_1 = "1", ID_2 = "2", ID_3 = "3";
+        int targetX1 = 47, targetY1 = 30,
+            targetX2 = 29, targetY2 = 59,
+            targetX3 = 56, targetY3 = 35;
+
+        String targetID = "2026";
         return 0;
     }
 }
